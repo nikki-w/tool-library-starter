@@ -147,3 +147,25 @@ Newsletter name:
 {'category': 'borrow_request', 'urgency': 'high', 'next_action': 'escalate_to_staff'} <- I need a ladder urgently. A tree branch fell on my roof and I need to inspect the damage today.
 
 - Seems correctly classified and correct next_action listed
+
+
+# Task 4
+
+
+1. Before reading the code closely, copy the log into NOTES.md as a table
+
+ ___________________________________________________________________________________
+| turn   | len(messages) | estimated input tokens       | growth from last estimate |
+|--------|---------------|------------------------------|---------------------------|
+| turn 1 | messages: 2   | estimated input tokens: 930  | NA                        |
+|--------|---------------|------------------------------|---------------------------|
+| turn 2 | messages: 5   | estimated input tokens: 1842 | 912                       |
+|--------|---------------|------------------------------|---------------------------|
+| turn 3 | messages: 8   | estimated input tokens: 2758 | 916                       |
+|--------|---------------|------------------------------|---------------------------|
+| turn 4 | messages: 11  | estimated input tokens: 3672 | 914                       |
+|--------|---------------|------------------------------|---------------------------|
+| turn 5 | messages: 14  | estimated input tokens: 4580 | 908                       |
+|--------|---------------|------------------------------|---------------------------|
+
+Stopped: Context budget exceeded: about 4580 tokens (budget 4000)
