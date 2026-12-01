@@ -93,3 +93,57 @@ Newsletter name:
 4. Look at the second message. It's ambiguous. Is the category your settings now consistently produce the right one? Write one sentence on the difference between "consistent" and "correct".
 
 - Consistent means it'll give the same (or very similar) answer, "correctness" can't be measured for this as there is no ideal answer as one hasn't been specified.
+
+
+# Task 3
+
+1. Record what happened: did the retry rescue any? Did any raise MalformedReplyError?
+
+- Retry didn't save any
+- Some did raise a MalformedReply Error
+
+
+2. Look at the results for messages 2 and 8. Do you agree with the urgency and next_action? Write one sentence for each.
+
+- Yes the urgency and action seem correct for the request
+
+**Summary:**
+
+{'category': 'membership_question', 'urgency': 'low', 'next_action': 'send_info_packet'} <- Do I need to renew my membership before I can borrow anything else?
+
+- Seems correctly classified and correct next_action listed
+
+
+{'category': 'damage_report', 'urgency': 'high', 'next_action': 'escalate_to_staff'} <- The pressure washer I borrowed is leaking petrol and smells like it might be a fire hazard. What should I do?
+
+- Seems correctly classified and correct next_action listed
+
+
+{'category': 'return_notice', 'urgency': 'low', 'next_action': 'schedule_pickup'} <- I'll be returning the circular saw tomorrow morning when the library opens.
+
+- Seems correctly classified and next_action doesn't seem to be a schedule_pickup as the member is dropping the item off themselves
+
+
+{'category': 'membership_question', 'urgency': 'low', 'next_action': 'send_info_packet'} <- Are you open on bank holidays?
+
+- Seems correctly classified and correct next_action listed
+
+
+{'category': 'damage_report', 'urgency': 'medium', 'next_action': 'escalate_to_staff'} <- I noticed the tile saw blade is cracked. I don't think I caused it, but wanted to flag it before returning.
+
+- Could seem to be correctly classified (could potentially be high due to damage being a safety issue) and correct next_action listed
+
+
+{'category': 'borrow_request', 'urgency': 'low', 'next_action': 'schedule_pickup'} <- Can I reserve the rototiller for next month? No rush, just planning ahead.
+
+- Seems correctly classified and correct next_action listed
+
+
+{'category': 'membership_question', 'urgency': 'low', 'next_action': 'send_info_packet'} <- How much does an annual membership cost, and is there a discount for students?
+
+- Seems correctly classified and correct next_action listed
+
+
+{'category': 'borrow_request', 'urgency': 'high', 'next_action': 'escalate_to_staff'} <- I need a ladder urgently. A tree branch fell on my roof and I need to inspect the damage today.
+
+- Seems correctly classified and correct next_action listed
