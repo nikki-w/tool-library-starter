@@ -8,17 +8,12 @@ import sys
 import httpx
 
 questions = [
-    "Is there anything I can use to build some flatpack furniture?",
-    "I need to borrow a wheelbarrow, can you tell me if it's currently on loan?",
-    "Do you have anything I can use to climb a tree today?",
-    "Do you have the circular saw available for use by tomorrow?",
-    "Do you have a chisel available?"
-    # "Is the Cordless Drill currently available to borrow, and how many days is its loan period?",
-    # "have you got a jetwash? how strong is it?",
-    # "What items are listed under the garden category, and are any of them currently checked out?",
-    # "I understand the Rototiller is out on loan; could you tell me its scheduled return date?",
-    # "Have you got something I can move a lot of things in",
-    # "How many days are in a year?"
+    "Is the Cordless Drill currently available to borrow, and how many days is its loan period?",
+    "have you got a jetwash? how strong is it?",
+    "What items are listed under the garden category, and are any of them currently checked out?",
+    "I understand the Rototiller is out on loan; could you tell me its scheduled return date?",
+    "Have you got something I can move a lot of things in",
+    "How many days are in a year?"
 ]
 
 

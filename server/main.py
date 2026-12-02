@@ -145,7 +145,7 @@ def format_records(matches):
             f"""
             - Tool #{tool["id"]}: {tool["name"]}. 
             {tool["description"]}. 
-            Toll is in the {tool["category"]} category. 
+            Tool is in the {tool["category"]} category. 
             {availability} to borrow. 
             Can be loaned for {tool["loan_period_days"]} days."""
         )
@@ -169,9 +169,9 @@ def build_system_prompt(matches):
             {format_records(matches)}
             """
 
-RELEVANCE_THRESHOLD = 0.20
+RELEVANCE_THRESHOLD = 0.15 # Chosen as this seems to produce reasonable answers to paraphrased questions without getting too loose
 
-NO_MATCH_FOUND = "Sorry, I was unable to find a match for that item in the catalogue."
+NO_MATCH_FOUND = "Sorry, I'm unable to help with that query."
 
 
 @app.post("/api/ask")

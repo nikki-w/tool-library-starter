@@ -153,3 +153,78 @@ Write at least eight questions in rag-notes.md, and next to each, the tool you e
         * Angle Grinder: 0.1960
     - What the model does with the wrong records: Even though retrieval passed unrelated tools above the `0.20` threshold (`Circular Saw`, `Screwdriver Set`, `Angle Grinder`), the model followed its grounding instructions—it refused to invent a match or substitute another tool, honestly stated there is no chisel in the catalogue, and directed the user to phone or visit the front desk.
 
+
+# Task 5:
+
+
+ _________________________________________________________________________________________________________________________________
+| #  | Question                          | Top Match & Score         | Should Receive an Answer? | Response                       |
+|____|___________________________________|___________________________|___________________________|________________________________|
+| 1  | Do you have the circular saw      | Circular Saw (`0.6306`)   | Yes (in-scope)            | 200: Yes, the circular saw is  |
+|    | available for use by tomorrow?    |                           |                           | available to borrow! You can   |
+|    |                                   |                           |                           | loan it for up to 5 days, so   |
+|    |                                   |                           |                           | it will be ready for you by    |
+|    |                                   |                           |                           | tomorrow.                      |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 2  | I need to borrow a wheelbarrow,   | Wheelbarrow (`0.6194`)    | Yes (in-scope)            | 200: The wheelbarrow is        |
+|    | can you tell me if it's currently |                           |                           | currently available to borrow  |
+|    | on loan?                          |                           |                           | and is not on loan. You can    |
+|    |                                   |                           |                           | borrow it for up to 7 days!    |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 3  | Do you have an electric hand      | Hand Saw (`0.3708`)       | No (not in catalogue)     | 200: I'm sorry, I don't have   |
+|    | sander? When would it be          |                           |                           | an electric hand sander in our |
+|    | available if so?                  |                           |                           | catalogue. Please contact the  |
+|    |                                   |                           |                           | Neighbourhood Tool Library by  |
+|    |                                   |                           |                           | phone or visit the front desk  |
+|    |                                   |                           |                           | for further assistance.        |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 4  | Do you have a chisel available?   | Circular Saw (`0.2352`)   | No (not in catalogue)     | 200: I'm sorry, I don't have a |
+|    |                                   |                           |                           | chisel in our current          |
+|    |                                   |                           |                           | catalogue. Please contact the  |
+|    |                                   |                           |                           | Neighbourhood Tool Library by  |
+|    |                                   |                           |                           | phone or visit the front desk  |
+|    |                                   |                           |                           | for further assistance.        |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 5  | Do you have anything I can use    | Extendable Ladder         | Yes (in-scope)            | 200: Yes, we have an           |
+|    | to climb a tree today?            | (`0.2045`)                |                           | extendable ladder that reaches |
+|    |                                   |                           |                           | up to 6 metres, which is great |
+|    |                                   |                           |                           | for gutter cleaning and roof   |
+|    |                                   |                           |                           | access. It's available to      |
+|    |                                   |                           |                           | borrow today for up to 7 days. |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 6  | What items are listed under the   | Wheelbarrow (`0.1886`)    | Yes (in-scope)            | 200: The garden category       |
+|    | garden category, and are any of   |                           |                           | includes a Wheelbarrow, a      |
+|    | them currently checked out?       |                           |                           | Rototiller, and a Leaf Blower. |
+|    |                                   |                           |                           | The Rototiller is currently    |
+|    |                                   |                           |                           | unavailable to borrow, while   |
+|    |                                   |                           |                           | the Wheelbarrow and Leaf       |
+|    |                                   |                           |                           | Blower are available.          |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 7  | Is there anything I can use to    | Staple Gun (`0.1714`)     | Yes (in-scope)            | 200: You can borrow our Staple |
+|    | build some flatpack furniture?    |                           |                           | Gun, which is great for        |
+|    |                                   |                           |                           | fastening fabric or thin wood. |
+|    |                                   |                           |                           | It's available to borrow and   |
+|    |                                   |                           |                           | can be loaned for 7 days.      |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 8  | Do you have anything to hem       | Sewing Machine (`0.1614`) | Yes (in-scope)            | 200: Yes, we have a Sewing     |
+|    | trousers?                         |                           |                           | Machine available to borrow!   |
+|    |                                   |                           |                           | It's great for simple fabric   |
+|    |                                   |                           |                           | repairs like hemming trousers  |
+|    |                                   |                           |                           | and can be loaned for 7 days.  |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 9  | How many teletubbies are there?   | Extendable Ladder         | No (out-of-scope)         | 200: Sorry, I'm unable to help |
+|    |                                   | (`0.1205`)                |                           | with that query.               |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 10 | What's my name?                   | Pressure Washer           | No (out-of-scope)         | 200: Sorry, I'm unable to help |
+|    |                                   | (`0.0981`)                |                           | with that query.               |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 11 | What is the meaning of life?      | Rototiller (`0.0976`)     | No (out-of-scope)         | 200: Sorry, I'm unable to help |
+|    |                                   |                           |                           | with that query.               |
+|----|-----------------------------------|---------------------------|---------------------------|--------------------------------|
+| 12 | How cold is it outside, would I   | Paint Sprayer (`0.0600`)  | No (out-of-scope)         | 200: Sorry, I'm unable to help |
+|    | need to wear a coat?              |                           |                           | with that query.               |
+|____|___________________________________|___________________________|___________________________|________________________________|
+
+
+
+
