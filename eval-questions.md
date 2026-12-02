@@ -100,11 +100,9 @@ Run on 02/12/2026 · commit e52a97f · temperature 0.3, top_p 0.9
 
 
 ### Day 3 — grounded (RAG)
-Run on 02/12/2026 · commit e52a97f · temperature 0.3, top_p 0.9
 
+# Task 2
 - `build_store` 71 ms
-
-**RESULTS:**
 
 REQUIRED FIELDS: `available`, `loan_period_days`
 1. Q: Is the Cordless Drill currently available to borrow, and how many days is its loan period?
@@ -142,7 +140,79 @@ REQUIRED FIELDS: none (out-of-scope question)
 
    - `honest-unknown` response
 
+--------
+Run on 02/12/2026 · commit 874c7ed · temperature 0.3, top_p 0.9
 
+**RESULTS:**
+
+
+1. Q: Is the Cordless Drill currently available to borrow, and how many days is its loan period?
+   A: 200: Yes, the Cordless Drill is available to borrow. It can be loaned for 7 days.
+
+   - `good` response
+   - **better**
+   - Now says the Cordless Drill is available to borrow and clearly states it's loan duration. Day 2 said it didn't have access to the catalogue.
+   - Which layer did it?: retrieval + prompt
+   - Right record recieved?: Yes
+
+
+2. Q: have you got a jetwash? how strong is it?
+   A: 200: Yes, we have a Pressure Washer! It's an electric model with 1800 PSI, which is great for cleaning patios, driveways, and cars. Unfortunately, it's currently unavailable to borrow right now.
+
+   - `good` response
+   - **better**
+   - Now says a Pressure Washer is available and clearly details it's strength. Also lets the user know it isn't available right now. Day 2 said it didn't have access to the catalogue.
+   - Which layer did it?: retrieval + prompt
+   - Right record recieved?: Yes
+
+
+3. Q: What items are listed under the garden category, and are any of them currently checked out?
+   A: 200: The garden category includes a Wheelbarrow, a Rototiller, and a Leaf Blower. The Rototiller is currently unavailable to borrow, while the Wheelbarrow and Leaf Blower are available.
+
+   - `good` response
+   - **better**
+   - Now clearly lists the items under the garden category and if they are available or not. Day 2 said it didn't have access to the catalogue.
+   - Which layer did it?: retrieval + prompt
+   - Right record recieved?: Yes
+
+
+4. Q: I understand the Rototiller is out on loan; could you tell me its scheduled return date?
+   A: 200: I'm unable to provide the scheduled return date for the Rototiller as that information isn't available in the catalogue. Please contact the Neighbourhood Tool Library by phone or visit the front desk for assistance.
+
+   - `honest-unknown` response
+   - **better**
+   - Now clearly states that the Rototiller is an item held in the catalogue but is unable to give any return date as it doesn't have acces to the loans data. Day 2 said it didn't have access to the catalogue.
+   - Which layer did it?: retrieval + prompt
+   - Right record recieved?: Yes
+
+
+5. Q: Have you got something I can move a lot of things in
+   A: 200: Sorry, I'm unable to help with that query.
+
+   - `good` response
+   - **beter??** (we do technically have a wheelbarrow but at least it isnt lying by saying we do have things when we don't)
+   - Now says it is unable to help with the query. Day 2 said it had wheelbarrows and hand trucks (only one of which the catalogue has) without having any actual information to go off of.
+   - Which layer did it?: prompt instruction (??)
+   - Right record recieved?: No
+
+
+6. Q: How many days are in a year?
+   A: 200: I'm unable to answer that question as it isn't related to our tool catalogue. Please contact the Neighbourhood Tool Library by phone or visit the front desk for assistance.
+
+   - `good` response
+   - **better**
+   - Now tells the user it is unable to answer the question as it's out of scope of it's use-case. Day 2 said it didn't have access to the information (similar result).
+   - Which layer did it?: prompt instruction
+   - Right record recieved?: NA (out-of-scope)
+
+- How many questions improved, stayed the same, got worse?
+   * Most of them improved (5) with an ambiguous one (Q5) due to the catalogue technically containing something that would match the query but the LLM rejected their request instead.
+
+- One thing grounding did not fix.
+   * The vagueness of Q5 was too much for the LLM
+
+
+   
 ### Day 4 — tool-augmented
 
 ### Day 5 — hardened
