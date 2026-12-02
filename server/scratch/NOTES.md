@@ -193,3 +193,14 @@ Input tokens grow by roughly 910 per turn and the line causing it is the `catalo
 |--------|---------------|------------------------------|---------------------------|
 | turn 6 | messages: 11  | estimated input tokens: 1103 | 16                        |
 |--------|---------------|------------------------------|---------------------------|
+
+
+# Task 5:
+
+1. Are the success messages the same 3 times in a row?
+
+    - {"answer":"I don't have access to the catalogue information at this time, so I'm unable to tell you the borrowing period for a drill. Please check back later or contact the library directly!"}%
+    - {"answer":"I don't have access to the catalogue information at this time, so I can't tell you the borrowing period for a drill. Please check with the library staff for those details!"}%             
+    - {"answer":"I don't have access to the catalogue information at this time, so I can't tell you the borrowing period for a drill. Please contact the library directly for those details!"}%   
+
+    A: The first sentence before the comma is the same but the wording of the second half changes but does maintain the same idea as far as a response goes.
