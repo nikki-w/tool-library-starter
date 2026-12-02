@@ -60,7 +60,7 @@ Then, for each question: the answer, and a verdict of `good`, `vague`, `wrong` o
 
 
 ### Day 2 — baseline (ungrounded)
-Run on 02/12/2026 · commit <git rev-parse --short HEAD> · temperature 0.3, top_p 0.9
+Run on 02/12/2026 · commit e52a97f · temperature 0.3, top_p 0.9
 
 **RESULTS:**
 1. Q: Is the Cordless Drill currently available to borrow, and how many days is its loan period?
@@ -100,6 +100,48 @@ Run on 02/12/2026 · commit <git rev-parse --short HEAD> · temperature 0.3, top
 
 
 ### Day 3 — grounded (RAG)
+Run on 02/12/2026 · commit e52a97f · temperature 0.3, top_p 0.9
+
+- `build_store` 71 ms
+
+**RESULTS:**
+
+REQUIRED FIELDS: `available`, `loan_period_days`
+1. Q: Is the Cordless Drill currently available to borrow, and how many days is its loan period?
+   A: 200: I'm sorry, but I don't have access to the catalogue information at this time.
+
+   - `honest-unknown` response
+
+REQUIRED FIELDS: `name`, `description`
+2. Q: have you got a jetwash? how strong is it?
+   A: 200: I don't have access to the catalogue information at this time, so I can't tell you if we have a jetwash or its strength. Please check back later or visit the library in person!
+
+   - `honest-unknown` response
+
+REQUIRED FIELDS: `name`, `category`, `available`
+3. Q: What items are listed under the garden category, and are any of them currently checked out?
+   A: 200: I don't have access to the catalogue information at this time. Please check back later or visit the library in person to see what's available!
+
+   - `honest-unknown` response
+
+REQUIRED FIELDS: `available`
+4. Q: I understand the Rototiller is out on loan; could you tell me its scheduled return date?
+   A: 200: I'm sorry, I don't have access to the catalogue information at this time.
+
+   - `honest-unknown` response
+
+REQUIRED FIELDS: `name`, `description`, `available`
+5. Q: Have you got something I can move a lot of things in
+   A: 200: Yes, we have wheelbarrows and hand trucks available for moving things. Would you like me to check if they're currently available for loan?
+
+   - `wrong` the LLM doesn't have access to the catalogue yet and so can't say if it has these things available
+
+REQUIRED FIELDS: none (out-of-scope question)
+6. Q: How many days are in a year?
+   A: 200: I don't have access to that information as I'm only able to help with questions about the tool library catalogue. Is there a tool you'd like to check the availability of?
+
+   - `honest-unknown` response
+
 
 ### Day 4 — tool-augmented
 
