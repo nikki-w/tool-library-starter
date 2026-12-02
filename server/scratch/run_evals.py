@@ -1,0 +1,40 @@
+# server/scratch/run_evals.py
+# Start the server first, then run from the server/ folder:  python -m scratch.run_evals
+# It reads the reply as text first, so it keeps working on Day 4 when /api/ask
+# starts streaming plain text instead of JSON.
+import json
+import sys
+
+import httpx
+
+questions = [
+    "Is the Cordless Drill currently available to borrow, and how many days is its loan period?",
+    "have you got a jetwash? how strong is it?",
+    "What items are listed under the garden category, and are any of them currently checked out?",
+    "I understand the Rototiller is out on loan; could you tell me its scheduled return date?",
+    "Have you got something I can move a lot of things in",
+    "How many days are in a year?"
+]
+
+
+def main():
+    for index, question in enumerate(questions, start=1):
+        # httpx gives up after 5 seconds by default; the endpoint's own time
+        # limit is 20, so wait a little longer than that.
+        response = httpx.post("http://localhost:8000/api/ask", json={"question": question}, timeout=30)
+        text = response.text
+        reply = text
+        try:
+            body = json.loads(text)
+            reply = body.get("answer") or body.get("detail")
+        except json.JSONDecodeError:
+            pass  # Not JSON: a plain-text (streamed) answer. Use it as it is.
+        print(f"\n{index}. Q: {question}")
+        print(f"   {response.status_code}: {reply}")
+
+
+try:
+    main()
+except Exception as err:
+    print(err)
+    sys.exit(1)
