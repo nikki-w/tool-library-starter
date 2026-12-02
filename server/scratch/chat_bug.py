@@ -19,7 +19,12 @@ CONTEXT_BUDGET_TOKENS = 4000
 
 CATALOGUE_JSON = json.dumps(tools)
 
-SYSTEM_PROMPT = "You help Neighbourhood Tool Library members. Use the catalogue you are given to answer. Keep answers to one or two sentences."
+SYSTEM_PROMPT = f"""
+                You help Neighbourhood Tool Library members. 
+                Use the catalogue you are given to answer. 
+                Keep answers to one or two sentences.
+                The catalogue is {CATALOGUE_JSON}
+                """
 
 
 # llm.py gives back only the reply message, not the provider's token counts,
@@ -31,10 +36,7 @@ def estimate_tokens(system, messages):
 
 
 def build_messages(history, new_question):
-    # Re-attach the full catalogue every turn so the assistant always has
-    # current inventory info.
-    catalogue_message = {"role": "user", "content": f"[CURRENT CATALOGUE]\n{CATALOGUE_JSON}"}
-    return [*history, catalogue_message, {"role": "user", "content": new_question}]
+    return [*history, {"role": "user", "content": new_question}]
 
 
 async def chat(history, new_question, turn):
