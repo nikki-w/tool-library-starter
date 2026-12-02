@@ -173,23 +173,3 @@ async def ask(body: AskRequest) -> AskResponse:
             status_code=502,
             detail="Sorry, I couldn't get an answer right now. Please try again.",
         )
-
-
-
-# Useful facts:
-
-# When the provider returns an error status, llm.py 
-# raises LLMAPIError("LLM API error <status>: <body>"), 
-# so str(err).startswith("LLM API error 429") identifies a rate limit.
-
-# A network failure (wrong LLM_API_BASE, no internet) shows up as a 
-# ConnectionError whose message starts Could not reach the LLM provider:.
-
-# llm.py has no timeout of its own. 
-# The with_timeout helper in pre-learning ("When LLM Calls Go Wrong") 
-# races the call against a time limit with asyncio.wait_for.
-
-# For an empty reply, raise an error inside the try 
-# (for example raise ValueError("empty reply")). 
-# Your except then turns it into a 502 like any other failure. 
-# if not reply["content"]: catches both "" and None.
