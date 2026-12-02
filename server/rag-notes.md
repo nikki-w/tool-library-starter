@@ -90,3 +90,66 @@ Write at least eight questions in rag-notes.md, and next to each, the tool you e
     - What went wrong & why: The tool doesn't exist in the catalogue
 
 
+# Task 4:
+
+1. Pick four in-scope questions from your Task 3 table, including at least one paraphrase. For each, record in rag-notes.md:
+
+    - the retrieved tools and scores (from your log) 
+    - the answer
+    - whether every fact in the answer appears in the retrieved records. Underline or list any that don't.
+    - Then send one question that retrieval got wrong in Task 3. What does the model do with the wrong records? Write down what you see.
+
+
+**RESULTS:**
+
+**RESULTS:**
+
+1. Q: "Is there anything I can use to build some flatpack furniture?"
+   A: 200: Sorry, I was unable to find a match for that item in the catalogue.
+
+    - Retrieved tools and scores: 
+        * Staple Gun: 0.1714
+        * Circular Saw: 0.1233
+        * Angle Grinder: 0.1174
+    - Does every fact in the answer appear in the retrieved records? N/A — top score (`0.1714`) fell below `RELEVANCE_THRESHOLD` (`0.20`), so the fallback message was returned before calling the model.
+
+
+2. Q: "I need to borrow a wheelbarrow, can you tell me if it's currently on loan?"
+   A: 200: The wheelbarrow is currently available to borrow and not on loan. You can borrow it for up to 7 days!
+
+    - Retrieved tools and scores: 
+        * Wheelbarrow: 0.6194
+        * Socket Set: 0.3080
+        * Sewing Machine: 0.2774
+    - Does every fact in the answer appear in the retrieved records? Yes — availability (`available to borrow and not on loan`) and loan period (`7 days`) both come directly from the Wheelbarrow record.
+
+
+3. Q: "Do you have anything I can use to climb a tree today?"
+   A: 200: Yes, we have an extendable aluminium ladder that reaches up to 6 metres, which is great for reaching high places like trees. It's available to borrow today for up to 7 days!
+
+    - Retrieved tools and scores: 
+        * Extendable Ladder: 0.2045
+        * Leaf Blower: 0.1737
+        * Circular Saw: 0.1631
+    - Does every fact in the answer appear in the retrieved records? Mostly yes, `extendable aluminium ladder`, `reaches up to 6 metres`, `available`, and `7 days` are in the record, only exclusion is some detail in the `description`.
+
+
+4. Q: "Do you have the circular saw available for use by tomorrow?"
+   A: 200: Yes, the Circular Saw is available to borrow! It can be loaned for up to 5 days, so you can definitely have it by tomorrow<.
+
+    - Retrieved tools and scores: 
+        * Circular Saw: 0.6306
+        * Hand Saw: 0.3652
+        * Tile Saw: 0.2964
+    - Does every fact in the answer appear in the retrieved records? Mostly yes, `Circular Saw`, `available`, and `5 days` appear in the record, except the `description`
+
+
+5. Q: "Do you have a chisel available?" **Wrong Answer Response**
+   A: 200: I'm sorry, I don't have a chisel in our current catalogue. Please contact the Neighbourhood Tool Library by phone or visit the front desk for further assistance.
+
+    - Retrieved tools and scores: 
+        * Circular Saw: 0.2352
+        * Screwdriver Set: 0.2242
+        * Angle Grinder: 0.1960
+    - What the model does with the wrong records: Even though retrieval passed unrelated tools above the `0.20` threshold (`Circular Saw`, `Screwdriver Set`, `Angle Grinder`), the model followed its grounding instructions—it refused to invent a match or substitute another tool, honestly stated there is no chisel in the catalogue, and directed the user to phone or visit the front desk.
+

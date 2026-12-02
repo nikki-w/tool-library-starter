@@ -15,6 +15,8 @@ from server.data.members import members
 from server.data.tools import tools
 from server.llm import send_message
 from server.retrieval import build_store, store
+from server.retrieval import retrieve
+
 
 load_dotenv()
 
@@ -128,16 +130,48 @@ def get_overdue_loans() -> LoansResponse:
     return {"loans": overdue}
 
 
-SYSTEM_PROMPT = """
-                You are a Neighbourhood Tool Library's assistant that 
-                helps people to see what tools are available from the tool
-                catalogue, if they're currently being borrowed or if they're currently on loan. 
-                Use a friendly and assistive but keep responses to
-                2-3 sentences maximum. If the user asks a question that you
-                don't have any information on (such as not having access to the catalogue) to answer, 
-                tell them that you don't have access to the catalogue information
-                at this time.
-                """
+def format_records(matches):
+    lines = []
+
+    for match in matches:
+        tool = match["tool"]
+
+        if tool["available"] == True:
+            availability = "Available"
+        else:
+            availability = "Unavailable"
+
+        lines.append(
+            f"""
+            - Tool #{tool["id"]}: {tool["name"]}. 
+            {tool["description"]}. 
+            Toll is in the {tool["category"]} category. 
+            {availability} to borrow. 
+            Can be loaned for {tool["loan_period_days"]} days."""
+        )
+    return "\n".join(lines)
+
+
+def build_system_prompt(matches):
+    return f"""
+            You are a Neighbourhood Tool Library's assistant that 
+            helps people to see what tools are available from the tool
+            catalogue, if they're currently being borrowed or if they're currently on loan.
+            Answer ONLY using the Tool Catalogue listed below. 
+            Use a friendly and assistive but keep responses to
+            2-3 sentences maximum. If the user asks a question that you
+            don't have the data to answer DON'T make up a tool to fit their
+            question and instead tell them that you are unable to help them
+            with their query and they should instead contact the phone number
+            for the Neighbourhood Tool Library or visit the front desk.
+
+            Tool Catalogue:
+            {format_records(matches)}
+            """
+
+RELEVANCE_THRESHOLD = 0.20
+
+NO_MATCH_FOUND = "Sorry, I was unable to find a match for that item in the catalogue."
 
 
 @app.post("/api/ask")
@@ -149,9 +183,17 @@ async def ask(body: AskRequest) -> AskResponse:
         raise HTTPException(status_code=400, detail="Questions cannot be greater than 500 characters.")
 
     try:
+        matches = retrieve(body.question, 3)
+
+        print(f"Question: {body.question}")
+        for match in matches:
+            print(f" - {match["tool"]["name"]}: {match["score"]:.4f}")
+        if matches[0]["score"] < RELEVANCE_THRESHOLD:
+            return {"answer": NO_MATCH_FOUND}
+
         reply = await asyncio.wait_for(
             send_message(
-                system=SYSTEM_PROMPT,
+                system=build_system_prompt(matches),
                 messages=[{"role": "user", "content": body.question}],
 
                 # Low temperature keeps answers focused and 
