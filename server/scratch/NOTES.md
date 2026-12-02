@@ -169,3 +169,27 @@ Newsletter name:
 |--------|---------------|------------------------------|---------------------------|
 
 Stopped: Context budget exceeded: about 4580 tokens (budget 4000)
+
+
+2. In two or three sentences, write your diagnosis: what is growing, by how much per turn, and which line of code causes it. Point at your numbers.
+
+Input tokens grow by roughly 910 per turn and the line causing it is the `catalogue_message` in build_message as it sends the whole of `CATALOGUE_JSON` each time a request is made.
+
+
+3. New output after fix:
+
+
+| turn   | len(messages) | estimated input tokens       | growth from last estimate |
+|--------|---------------|------------------------------|---------------------------|
+| turn 1 | messages: 1   | estimated input tokens: 950  | NA                        |
+|--------|---------------|------------------------------|---------------------------|
+| turn 2 | messages: 3   | estimated input tokens: 998  | 48                        |
+|--------|---------------|------------------------------|---------------------------|
+| turn 3 | messages: 5   | estimated input tokens: 1034 | 36                        |
+|--------|---------------|------------------------------|---------------------------|
+| turn 4 | messages: 7  | estimated input tokens: 1068  | 34                        |
+|--------|---------------|------------------------------|---------------------------|
+| turn 5 | messages: 9  | estimated input tokens: 1087  | 19                        |
+|--------|---------------|------------------------------|---------------------------|
+| turn 6 | messages: 11  | estimated input tokens: 1103 | 16                        |
+|--------|---------------|------------------------------|---------------------------|
