@@ -1,4 +1,5 @@
 import asyncio
+import time
 
 from datetime import date
 
@@ -7,15 +8,25 @@ from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from contextlib import asynccontextmanager
 
 from server.data.loans import loans
 from server.data.members import members
 from server.data.tools import tools
 from server.llm import send_message
+from server.retrieval import build_store, store
 
 load_dotenv()
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app):
+    started = time.perf_counter()
+    build_store()
+    print(f"Embedded {len(store)} tools in {round((time.perf_counter() - started) * 1000)} ms")
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 
