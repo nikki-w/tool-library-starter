@@ -46,3 +46,18 @@ export interface LoansResponse {
 export interface ApiErrorBody {
   detail: string;
 }
+
+export interface AskRequest {
+  question: string;
+}
+
+export interface AskResponse {
+  answer: string;
+}
+
+export interface Message {
+  // id: string;
+  role: "user" | "assistant";
+  content: string;
+  isError?: boolean;
+}
